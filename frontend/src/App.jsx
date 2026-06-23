@@ -16,7 +16,7 @@ function App() {
 
   useEffect(() => {
 
-    fetch("http://localhost:3000/api/odds")
+    fetch("https://betanalyzer-pro-production.up.railway.app/api/odds")
 
       .then(res => res.json())
 

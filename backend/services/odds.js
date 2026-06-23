@@ -3,11 +3,11 @@ const axios = require("axios");
 
 const API_KEY = process.env.ODDS_API_KEY;
 
-async function getOdds(sport){
+async function getOdds(sport) {
 
     const url =
 
-    `https://api.the-odds-api.com/v4/sports/${sport}/odds`;
+        `https://api.the-odds-api.com/v4/sports/${sport}/odds`;
 
 
     const response = await axios.get(
@@ -16,15 +16,15 @@ async function getOdds(sport){
 
         {
 
-            params:{
+            params: {
 
-                apiKey:API_KEY,
+                apiKey: process.env.ODDS_API_KEY,
 
-                regions:"eu",
+                regions: "eu",
 
-                markets:"h2h,totals",
+                markets: "h2h",
 
-                oddsFormat:"decimal"
+                oddsFormat: "decimal"
 
             }
 
@@ -38,7 +38,8 @@ async function getOdds(sport){
 
 
 
-async function getSports(){
+async function getSports() {
+    console.log("SPORT:", sport);
 
     const response = await axios.get(
 
@@ -46,9 +47,9 @@ async function getSports(){
 
         {
 
-            params:{
+            params: {
 
-                apiKey:API_KEY
+                apiKey: process.env.ODDS_API_KEY
 
             }
 
@@ -62,7 +63,7 @@ async function getSports(){
 
 
 
-module.exports={
+module.exports = {
 
     getOdds,
 
